@@ -1,0 +1,5 @@
+# Perl regexes, one per line. This file replaces stow's default ignore list.
+# Stow anchors each pattern to the whole file name, so write full matches.
+# Keep notes and docs out of $HOME.
+issues
+.*\.md
