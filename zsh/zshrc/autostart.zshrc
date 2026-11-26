@@ -21,19 +21,21 @@ eval "$(zoxide init zsh)" # after compinit
 # https://github.com/junegunn/fzf?tab=readme-ov-file#setting-up-shell-integration
 source <(fzf --zsh)
 
-## TMUX
+## -- TMUX
 ## https://wiki.archlinux.org/title/Tmux#Start_tmux_on_every_shell_login
-if [ -x "$(command -v tmux)" ] && [ -n "${DISPLAY}" ] && [ -z "${TMUX}" ]; then
-    exec tmux new-session -A -s main-${USER} > /dev/null 2>&1
-    exec tmux new-window > /dev/null 2>&1
+## No `exec` and no output redirect: if tmux fails, its error stays on screen
+## and you drop back to a plain zsh prompt instead of the window closing.
+if [ -x "$(command -v tmux)" ] && [ -n "${DISPLAY}" ] && [ -z "${TMUX}" ] && [[ -o interactive ]]; then
+    tmux new-session -A -s "main-${USER}" \
+        || echo "autostart: tmux failed to start (exit $?) - staying in plain zsh" >&2
 fi
 
-## -- Kitty Shell Integration
-# https://sw.kovidgoyal.net/kitty/shell-integration/#manual-shell-integration
-if test -n "$KITTY_INSTALLATION_DIR"; then
-    export KITTY_SHELL_INTEGRATION="enabled"
-    autoload -Uz -- "$KITTY_INSTALLATION_DIR"/shell-integration/zsh/kitty-integration
-    kitty-integration
-    unfunction kitty-integration
-fi
+# ## -- Kitty Shell Integration
+# # https://sw.kovidgoyal.net/kitty/shell-integration/#manual-shell-integration
+# if test -n "$KITTY_INSTALLATION_DIR"; then
+#     export KITTY_SHELL_INTEGRATION="enabled"
+#     autoload -Uz -- "$KITTY_INSTALLATION_DIR"/shell-integration/zsh/kitty-integration
+#     kitty-integration
+#     unfunction kitty-integration
+# fi
 

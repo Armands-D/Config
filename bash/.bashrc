@@ -121,3 +121,13 @@ eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 
 . "$HOME/.atuin/bin/env"
 eval "$(atuin init bash)"
+
+# aws-role, then use the chosen profile in this shell
+awsp() {
+    "$HOME/.local/bin/scripts/aws/aws-role" "$@" || return
+    unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
+    export AWS_PROFILE="$(cat "$HOME/.aws/current-profile")"
+}
+
+# personal scripts
+export PATH="$HOME/.local/bin/scripts/aws:$PATH"

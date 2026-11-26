@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Pick an AWS profile, refresh its credentials (prompts for MFA if needed)
+# and save the choice in ~/.aws/current-profile.
+# Usage: aws-role [profile]
+set -euo pipefail
+
+profile=${1:-}
+if [[ -z $profile ]]; then
+    profiles=$(aws configure list-profiles)
+    profile=$(fzf --prompt='AWS profile> ' <<<"$profiles")
+fi
+
+aws sts get-caller-identity --profile "$profile"
+mkdir -p ~/.aws
+printf '%s\n' "$profile" > ~/.aws/current-profile

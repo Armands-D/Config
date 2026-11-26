@@ -1,0 +1,8 @@
+gui:
+  screenMode: full
+customCommands:
+  - key: "<c-a>"
+    context: "global"
+    description: "Switch/refresh AWS role"
+    command: "~/.local/bin/scripts/aws/aws-role"
+    output: terminal
