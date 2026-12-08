@@ -7,6 +7,14 @@ vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live gr
 vim.keymap.set('n', '<leader>/', builtin.current_buffer_fuzzy_find, { desc = 'Telescope fuzzy find in buffer' })
 
 vim.keymap.set('n', '<leader>fs', builtin.treesitter, { desc = 'Telescope treesitter functions' }) -- find symbol
+-- markdown: find heading instead (needs marksman)
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'markdown',
+  callback = function(args)
+    vim.keymap.set('n', '<leader>fs', builtin.lsp_document_symbols,
+      { buffer = args.buf, desc = 'Telescope markdown headings' })
+  end,
+})
 vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle)
 
 -- nvim-telescope/telescope-file-browser.nvim
